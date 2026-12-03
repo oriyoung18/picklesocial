@@ -2770,18 +2770,25 @@
     if (!currentUser) return openAuth("signin");
     notificationDrawerOpen = true;
     $("notificationDrawer").classList.remove("hidden");
+    $("notificationDrawer").setAttribute("aria-hidden", "false");
     $("notificationOverlay").classList.remove("hidden");
     $("notificationOverlay").setAttribute("aria-hidden","false");
+    $("notificationBtn").setAttribute("aria-expanded", "true");
     document.body.classList.add("notification-drawer-open");
     loadNotifications();
+    $("closeNotifications").focus();
   }
 
-  function closeNotifications() {
+  function closeNotifications(restoreFocus=true) {
+    const wasOpen = notificationDrawerOpen;
     notificationDrawerOpen = false;
     $("notificationDrawer").classList.add("hidden");
+    $("notificationDrawer").setAttribute("aria-hidden", "true");
     $("notificationOverlay").classList.add("hidden");
     $("notificationOverlay").setAttribute("aria-hidden","true");
+    $("notificationBtn").setAttribute("aria-expanded", "false");
     document.body.classList.remove("notification-drawer-open");
+    if (wasOpen && restoreFocus) $("notificationBtn").focus();
   }
 
   async function markNotificationRead(id, actionView="") {
@@ -2797,7 +2804,7 @@
     }
 
     if (actionView) {
-      closeNotifications();
+      closeNotifications(false);
       setView(actionView);
     }
   }

@@ -47,7 +47,7 @@
     </nav>
 
     <div class="account-area">
-      <button id="notificationBtn" class="notification-bell hidden" type="button" aria-label="Open notifications" title="Notifications">
+      <button id="notificationBtn" class="notification-bell hidden" type="button" aria-label="Open notifications" aria-controls="notificationDrawer" aria-expanded="false" title="Notifications">
         <span class="notification-bell-icon">🔔</span>
         <span id="notificationBadge" class="notification-badge hidden">0</span>
       </button>
@@ -59,7 +59,7 @@
 
 
   <div id="notificationOverlay" class="notification-overlay hidden" aria-hidden="true"></div>
-  <aside id="notificationDrawer" class="notification-drawer hidden" aria-label="Notifications">
+  <aside id="notificationDrawer" class="notification-drawer hidden" role="dialog" aria-modal="true" aria-label="Notifications" aria-hidden="true">
     <div class="notification-drawer-head">
       <div>
         <div class="panel-kicker">PICKLESOCIAL UPDATES</div>
